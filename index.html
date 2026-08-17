@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! ❤️</title>
+  
+  <!-- SweetAlert2 for clean popups -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <!-- Google Fonts for neat typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #a1c4fd 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Card background container */
+    .card-container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .card-container h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.8rem;
+      color: #ff4757;
+      margin-bottom: 10px;
+    }
+
+    .card-container p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .btn-start {
+      background-color: #ff4757;
+      color: #ffffff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn-start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6);
+      background-color: #ff6b81;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Custom popup styling */
+    .custom-popup {
+      border-radius: 20px !important;
+      padding: 25px !important;
+      font-family: 'Poppins', sans-serif !important;
+    }
+
+    .note-content {
+      text-align: left;
+      font-size: 0.92rem;
+      color: #444;
+      line-height: 1.7;
+      background: #fff5f6;
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 4px solid #ff4757;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <h1>Special Delivery 💌</h1>
+    <p>Someone made a birthday surprise just for you. Click below to open your notes!</p>
+    <button class="btn-start" onclick="startSurprise()">Open Surprise ✨</button>
+  </div>
+
+  <script>
+    async function startSurprise() {
+      // Step 1: Teaser Popup
+      const step1 = await Swal.fire({
+        title: 'Hey You! 👋💖',
+        text: 'Happy Birthday! I created a small interactive surprise for you.',
+        icon: 'info',
+        confirmButtonText: 'Next ➡️',
+        confirmButtonColor: '#ff4757',
+        customClass: { popup: 'custom-popup' },
+        allowOutsideClick: false
+      });
+
+      // Step 2: Warm-up message
+      if (step1.isConfirmed) {
+        const step2 = await Swal.fire({
+          title: 'Before you read... 🎁',
+          text: 'I just wanted to take a moment to remind you how extra special you are to me.',
+          confirmButtonText: 'Read My Note 💌',
+          confirmButtonColor: '#ff4757',
+          customClass: { popup: 'custom-popup' },
+          allowOutsideClick: false
+        });
+
+        // Step 3: The Main Birthday Note
+        if (step2.isConfirmed) {
+          await Swal.fire({
+            title: 'Happy Birthday, My Love! 🎉🎂',
+            html: `
+              <div class="note-content">
+                <p>Happy Birthday!</p><br>
+                <p>Thank you for always bringing so much warmth, kindness, and smiles into my life. Every day spent with you is my absolute favorite.</p><br>
+                <p>I hope this year brings you as much happiness as you give to everyone around you. Here's to achieving all your big goals and making many more sweet memories together! 💕</p>
+              </div>
+            `,
+            confirmButtonText: 'Love You Lots! ❤️',
+            confirmButtonColor: '#ff4757',
+            customClass: { popup: 'custom-popup' },
+            allowOutsideClick: false
+          });
+        }
+      }
+    }
+  </script>
+</body>
+</html>
